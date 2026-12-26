@@ -4,6 +4,12 @@ on:
   schedule:
     - cron: '0 0 * * 1-5'   # UTC 00:00 = 北京时间 08:00（周一至周五）
   workflow_dispatch:
+    inputs:
+      force_run:
+        description: '强制运行（跳过交易日检查，用于非交易日手动测试）'
+        required: false
+        default: false
+        type: boolean
 
 concurrency:
   group: daily-screen-recommend
@@ -56,4 +62,4 @@ jobs:
           TAVILY_API_KEYS: ${{ secrets.TAVILY_API_KEYS }}
           SERPAPI_API_KEYS: ${{ secrets.SERPAPI_API_KEYS }}
           TUSHARE_TOKEN: ${{ secrets.TUSHARE_TOKEN }}
-        run: python main.py --stocks "$SCREEN_CODES" --no-market-review
+        run: python main.py --stocks "$SCREEN_CODES" --no-market-review ${{ inputs.force_run && '--force-run' || '' }}
