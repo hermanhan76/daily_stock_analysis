@@ -23,7 +23,7 @@ screening:
     amount_min: 200000000
     turnover_rate_min: 2.0
     volume_ratio_min: 1.5
-    change_pct_min: 1.5
+    change_pct_min: 1.0
     change_pct_max: 9.0
     price_min: 4
     price_max: 220
@@ -33,23 +33,18 @@ screening:
     pb_min: 0
     pb_max: 8.0
     require_price_above_ma20: true
-    signal_score_min: 55
+    signal_score_min: 50
     macd_status_whitelist: [bullish, neutral]
     breakout_20d_pct_min: -1.0
     range_20d_pct_max: 35.0
     volume_ratio_20d_min: 1.2
-    body_pct_min: 0.3
-    consolidation_days_20d_min: 5
   tech_weight: 0.55
   factor_weights:
-    momentum: 0.30
-    activity: 0.24
-    liquidity: 0.19
-    stability: 0.11
-    theme_heat: 0.08
-    value: 0.05
-    reversal: 0.02
-    size: 0.01
+    momentum: 0.34
+    activity: 0.26
+    liquidity: 0.20
+    stability: 0.12
+    value: 0.08
   scoring_profile:
     momentum_chase_start_pct: 6.5
     momentum_chase_penalty_slope: 12.0
@@ -61,10 +56,10 @@ screening:
     theme_heat_overheat_score: 92.0
     theme_heat_overheat_penalty_slope: 0.35
   risk_profile:
-    chase_change_pct: 9.3
-    abnormal_volume_ratio: 8.5
-    high_turnover_rate: 23.0
-    weak_signal_score: 45.0
+    chase_change_pct: 8.5
+    abnormal_volume_ratio: 7.5
+    high_turnover_rate: 20.0
+    weak_signal_score: 55.0
   portfolio_profile:
     max_same_bucket: 1
     concentration_penalty: 4.5
@@ -76,6 +71,7 @@ screening:
       周期: [钢铁, 煤炭, 有色, 化工]
       公用事业: [电力, 燃气, 水务, 环保, 公用事业]
       机器人: [机器人, 减速器, 执行器, 伺服]
+      航运港口: [港口, 航运, 港务]
   scorecard_profile:
     capital_confirmed_bonus: 2.4
     volume_spike_ratio: 8.0
